@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { 
   Search, 
   Filter, 
@@ -13,13 +14,15 @@ import {
 } from 'lucide-react';
 
 const Dashboard: React.FC = () => {
+  const { user } = useAuth();
+  
   return (
     <div className="min-h-screen bg-slate-950 pb-32">
       {/* Header / Brand */}
       <header className="px-8 py-6 flex justify-between items-center glass sticky top-0 z-40">
         <h1 className="text-2xl font-bold text-travel-pink font-outfit uppercase tracking-widest">Traveloop</h1>
         <div className="flex items-center gap-4">
-          {localStorage.getItem('isLoggedIn') === 'true' ? (
+          {user ? (
             <Link to="/profile" className="w-10 h-10 rounded-full bg-slate-800 border-2 border-travel-blue overflow-hidden hover:scale-110 transition-transform">
               <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
             </Link>
@@ -35,7 +38,7 @@ const Dashboard: React.FC = () => {
       <section className="px-8 mt-6">
         <div className="relative h-64 md:h-80 w-full rounded-3xl overflow-hidden group shadow-2xl">
           <img 
-            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=2070" 
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=2073" 
             alt="Travel Banner" 
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
@@ -78,9 +81,9 @@ const Dashboard: React.FC = () => {
         </div>
         <div className="flex gap-6 overflow-x-auto pb-4 no-scrollbar">
           {[
-            { name: 'Europe', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=300&fit=crop' },
-            { name: 'Asia', img: 'https://images.unsplash.com/photo-1480796275477-9df146782c59?w=400&h=300&fit=crop' },
-            { name: 'Americas', img: 'https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400&h=300&fit=crop' },
+            { name: 'Europe', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=300&fit=crop' },
+            { name: 'Asia', img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=300&fit=crop' },
+            { name: 'Americas', img: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=300&fit=crop' },
             { name: 'Oceania', img: 'https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?w=400&h=300&fit=crop' },
             { name: 'Africa', img: 'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&h=300&fit=crop' }
           ].map((region, i) => (

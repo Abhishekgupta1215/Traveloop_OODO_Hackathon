@@ -75,10 +75,10 @@ const Login: React.FC<LoginProps> = ({ isSignup = false }) => {
         <div className="text-center mb-8">
           <div className="relative inline-block mb-6">
             <div className="w-24 h-24 rounded-full bg-slate-800 border-4 border-travel-pink flex items-center justify-center overflow-hidden mx-auto shadow-xl shadow-travel-pink/20 group cursor-pointer transition-transform hover:scale-105 active:scale-95">
-               <Camera className="text-white/20 group-hover:text-travel-pink transition-colors" size={32} />
+               <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile Placeholder" className="w-full h-full object-cover" />
             </div>
             <div className="absolute bottom-0 right-0 bg-travel-pink text-slate-950 p-1.5 rounded-full shadow-lg border-4 border-slate-900">
-              <PlusCircle size={14} />
+              <Plus size={14} />
             </div>
           </div>
           

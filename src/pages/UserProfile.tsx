@@ -4,15 +4,15 @@ import { Link } from 'react-router-dom';
 
 const UserProfile = () => {
   const preplannedTrips = [
-    { title: 'Paris Getaway', date: 'Oct 2024', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=400&fit=crop' },
-    { title: 'Tokyo Adventure', date: 'Nov 2024', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=400&fit=crop' },
-    { title: 'NYC Skyline', date: 'Dec 2024', img: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=400&fit=crop' }
+    { title: 'Paris Getaway', date: 'Oct 2024', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=400' },
+    { title: 'Tokyo Adventure', date: 'Nov 2024', img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&q=80&w=400' },
+    { title: 'NYC Skyline', date: 'Dec 2024', img: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&q=80&w=400' }
   ];
 
   const previousTrips = [
-    { title: 'Swiss Alps', date: 'Aug 2024', img: 'https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=400&h=400&fit=crop' },
-    { title: 'Dubai Dunes', date: 'Jun 2024', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=400&fit=crop' },
-    { title: 'Bali Beaches', date: 'May 2024', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=400&fit=crop' }
+    { title: 'Swiss Alps', date: 'Aug 2024', img: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=400' },
+    { title: 'Dubai Dunes', date: 'Jun 2024', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=400' },
+    { title: 'Bali Beaches', date: 'May 2024', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&q=80&w=400' }
   ];
 
   return (

@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { Search as SearchIcon, Filter, ArrowUpDown, Layers, Star, Plus, Globe, MapPin, TrendingUp, DollarSign, Clock } from 'lucide-react';
 
 const Search = () => {
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'cities' | 'activities'>('cities');
 
   const cities = [
@@ -23,9 +26,20 @@ const Search = () => {
     <div className="min-h-screen bg-slate-950 pb-24">
       <header className="px-8 py-6 flex justify-between items-center glass sticky top-0 z-40">
         <h1 className="text-xl font-bold text-travel-pink font-outfit uppercase tracking-widest">Traveloop</h1>
-        <div className="flex items-center gap-4 glass px-4 py-2 rounded-full border-white/10">
-          <Globe size={18} className="text-travel-blue" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">Discovery Hub</span>
+        <div className="flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-4 glass px-4 py-2 rounded-full border-white/10">
+            <Globe size={18} className="text-travel-blue" />
+            <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">Discovery Hub</span>
+          </div>
+          {user ? (
+            <Link to="/profile" className="w-10 h-10 rounded-full bg-slate-800 border-2 border-travel-blue overflow-hidden hover:scale-110 transition-transform">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
+            </Link>
+          ) : (
+            <Link to="/login" className="btn-secondary !py-2 !px-6 text-xs font-black uppercase tracking-widest italic border-travel-pink/30 text-travel-pink hover:bg-travel-pink hover:text-slate-950 transition-all">
+              Log In
+            </Link>
+          )}
         </div>
       </header>
 

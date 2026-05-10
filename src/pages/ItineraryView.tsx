@@ -1,8 +1,10 @@
 import React from 'react';
 import { Search, Filter, ArrowUpDown, Layers, ArrowDown, MapPin, DollarSign, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const ItineraryView = () => {
+  const { user } = useAuth();
   const itinerary = [
     {
       day: 1,
@@ -27,13 +29,37 @@ const ItineraryView = () => {
       <header className="px-8 py-6 flex justify-between items-center glass sticky top-0 z-40">
         <h1 className="text-xl font-bold text-travel-pink font-outfit uppercase tracking-widest">Traveloop</h1>
         <div className="flex items-center gap-4">
-          <Link to="/trips" className="text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white">Back to trips</Link>
+          <Link to="/trips" className="text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white mr-4">Back to trips</Link>
+          {user ? (
+            <Link to="/profile" className="w-10 h-10 rounded-full bg-slate-800 border-2 border-travel-blue overflow-hidden hover:scale-110 transition-transform">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
+            </Link>
+          ) : (
+            <Link to="/login" className="btn-secondary py-2! px-6! text-xs font-black uppercase tracking-widest italic border-travel-pink/30 text-travel-pink hover:bg-travel-pink hover:text-slate-950 transition-all">
+              Log In
+            </Link>
+          )}
         </div>
       </header>
 
-      <main className="px-8 mt-8 max-w-5xl mx-auto">
-        <h2 className="text-3xl font-black italic uppercase tracking-tighter mb-8 text-white">Itenary View Screen</h2>
+      <div className="h-[40vh] relative overflow-hidden">
+        <img 
+          src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&q=80&w=2000" 
+          alt="Rome" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/40 to-transparent" />
         
+        <div className="absolute bottom-12 left-8 right-8 text-center">
+           <div className="flex justify-center items-center gap-3 text-travel-blue mb-4">
+              <MapPin size={18} />
+              <span className="text-xs font-black uppercase tracking-[0.3em]">Viewing Itinerary</span>
+           </div>
+           <h1 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter mb-4 text-white">Rome, Italy</h1>
+        </div>
+      </div>
+
+      <main className="px-8 mt-16 max-w-5xl mx-auto">
         {/* Search & Actions */}
         <div className="flex flex-col md:flex-row gap-4 items-center mb-12">
           <div className="relative flex-1 w-full">
@@ -45,21 +71,16 @@ const ItineraryView = () => {
             />
           </div>
           <div className="flex gap-2 w-full md:w-auto">
-            <button className="flex-1 md:flex-none btn-secondary !py-4 flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+            <button className="flex-1 md:flex-none btn-secondary py-4! flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
               <Layers size={18} /> Group by
             </button>
-            <button className="flex-1 md:flex-none btn-secondary !py-4 flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+            <button className="flex-1 md:flex-none btn-secondary py-4! flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
               <Filter size={18} /> Filter
             </button>
-            <button className="flex-1 md:flex-none btn-secondary !py-4 flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+            <button className="flex-1 md:flex-none btn-secondary py-4! flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
               <ArrowUpDown size={18} /> Sort by
             </button>
           </div>
-        </div>
-
-        <div className="text-center mb-16">
-          <p className="text-travel-blue font-bold uppercase tracking-[0.4em] text-xs mb-2">Selected Destination</p>
-          <h3 className="text-5xl font-black italic uppercase tracking-tighter text-white">Itenary for a selected place</h3>
         </div>
 
         {/* Table Header */}
@@ -91,7 +112,7 @@ const ItineraryView = () => {
                     )}
                     
                     <div className="flex flex-col md:flex-row items-center gap-6">
-                      <div className="flex-1 w-full card !py-6 group hover:border-travel-blue transition-all cursor-pointer">
+                      <div className="flex-1 w-full card py-6! group hover:border-travel-blue transition-all cursor-pointer">
                         <div className="flex items-center gap-4 mb-2">
                           <Clock size={14} className="text-travel-blue" />
                           <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">{activity.time}</span>
@@ -99,7 +120,7 @@ const ItineraryView = () => {
                         <h4 className="text-xl font-bold text-white italic uppercase tracking-tighter group-hover:text-travel-pink transition-colors">{activity.name}</h4>
                       </div>
                       
-                      <div className="card !py-6 !px-10 min-w-[150px] text-center border-travel-green/20 group hover:border-travel-green transition-all">
+                      <div className="card py-6! px-10! min-w-37.5 text-center border-travel-green/20 group hover:border-travel-green transition-all">
                         <span className="text-2xl font-black italic text-travel-green font-mono">{activity.cost}</span>
                       </div>
                     </div>

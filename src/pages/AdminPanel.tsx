@@ -61,11 +61,26 @@ const AdminPanel = () => {
              
              <div className="space-y-12">
                 <div className="flex items-center gap-8">
-                   <div className="space-y-4 flex-1">
-                      {[1, 2, 3, 4].map(i => (
-                         <div key={i} className="flex items-center gap-4">
-                            <div className="w-4 h-4 rounded-full bg-slate-300" />
-                            <div className="h-4 bg-slate-200 rounded-full flex-1 max-w-[200px]" />
+                   <div className="space-y-6 flex-1">
+                      {[
+                        { name: 'Alex Rivera', status: 'Active', seed: 'Felix' },
+                        { name: 'Sarah Chen', status: 'Away', seed: 'Aneka' },
+                        { name: 'Marcus Bell', status: 'Active', seed: 'Jasper' },
+                        { name: 'Elena Rodriguez', status: 'Offline', seed: 'Elena' }
+                      ].map((user, i) => (
+                         <div key={i} className="flex items-center gap-4 group/user cursor-pointer">
+                            <div className="w-10 h-10 rounded-full border-2 border-white/10 group-hover/user:border-travel-blue transition-colors overflow-hidden">
+                               <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.seed}`} alt={user.name} />
+                            </div>
+                            <div className="flex-1">
+                               <div className="h-4 bg-slate-200 rounded-full w-32 mb-1 flex items-center px-2 overflow-hidden">
+                                  <span className="text-[8px] font-black uppercase text-slate-900">{user.name}</span>
+                               </div>
+                               <div className="flex items-center gap-1">
+                                  <div className={`w-1.5 h-1.5 rounded-full ${user.status === 'Active' ? 'bg-travel-green' : user.status === 'Away' ? 'bg-travel-yellow' : 'bg-slate-400'}`} />
+                                  <span className="text-[6px] font-black uppercase tracking-widest text-slate-400">{user.status}</span>
+                               </div>
+                            </div>
                          </div>
                       ))}
                    </div>

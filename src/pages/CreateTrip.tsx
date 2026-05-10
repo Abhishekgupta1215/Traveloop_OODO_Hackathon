@@ -136,12 +136,12 @@ const CreateTrip: React.FC = () => {
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {[
-              { title: 'Eiffel Tower', cat: 'Landmark', img: 'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?w=400&h=400&fit=crop' },
-              { title: 'Louvre Museum', cat: 'Art & Culture', img: 'https://images.unsplash.com/photo-1544860707-c352cc5a92e3?w=400&h=400&fit=crop' },
-              { title: 'Seine River Cruise', cat: 'Activity', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=400&fit=crop' },
-              { title: 'Notre Dame', cat: 'Architecture', img: 'https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?w=400&h=400&fit=crop' },
-              { title: 'Montmartre', cat: 'District', img: 'https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?w=400&h=400&fit=crop' },
-              { title: 'Arc de Triomphe', cat: 'Monuments', img: 'https://images.unsplash.com/photo-1503917988258-f87a78e3c995?w=400&h=400&fit=crop' }
+              { title: 'Eiffel Tower', cat: 'Landmark', img: 'https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&q=80&w=400' },
+              { title: 'Louvre Museum', cat: 'Art & Culture', img: 'https://images.unsplash.com/photo-1544860707-c352cc5a92e3?auto=format&fit=crop&q=80&w=400' },
+              { title: 'Seine River Cruise', cat: 'Activity', img: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&q=80&w=400' },
+              { title: 'Notre Dame', cat: 'Architecture', img: 'https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?auto=format&fit=crop&q=80&w=400' },
+              { title: 'Montmartre', cat: 'District', img: 'https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&q=80&w=400' },
+              { title: 'Arc de Triomphe', cat: 'Monuments', img: 'https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&q=80&w=400' }
             ].map((item, i) => (
               <div key={i} className="card !p-0 overflow-hidden group cursor-pointer border-white/10 hover:border-travel-pink/50 transition-all shadow-xl shadow-black/40">
                 <div className="aspect-square relative overflow-hidden">

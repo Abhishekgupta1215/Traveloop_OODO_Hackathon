@@ -1,8 +1,10 @@
 import React from 'react';
 import { Search, Filter, ArrowUpDown, ArrowLeft, Download, FileText, CheckCircle2, MoreVertical, CreditCard, AlertTriangle, TrendingDown, PieChart as PieChartIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const ExpenseInvoice = () => {
+  const { user } = useAuth();
   return (
     <div className="min-h-screen bg-slate-950 pb-24 text-white">
       <header className="px-8 py-6 flex justify-between items-center glass sticky top-0 z-40">
@@ -11,20 +13,28 @@ const ExpenseInvoice = () => {
            <div className="relative">
               <input 
                 type="text" 
-                placeholder="Search invoices......" 
+                placeholder="Search invoices..." 
                 className="w-full bg-slate-900/50 border border-white/10 rounded-2xl py-3 pl-6 pr-4 focus:border-travel-blue outline-none text-sm transition-all italic"
               />
            </div>
         </div>
         <div className="flex gap-4 items-center">
-          <button className="btn-secondary !py-2 !px-6 text-[10px] font-black uppercase tracking-widest italic border-white/10">
+          <button className="btn-secondary py-2! px-6! text-[10px] font-black uppercase tracking-widest italic border-white/10">
             <Filter size={14} className="mr-2 inline" /> Filter
           </button>
-          <button className="btn-secondary !py-2 !px-6 text-[10px] font-black uppercase tracking-widest italic border-white/10">
+          <button className="btn-secondary py-2! px-6! text-[10px] font-black uppercase tracking-widest italic border-white/10">
             Sort <ArrowUpDown size={14} className="ml-2 inline" />
           </button>
-          <div className="w-10 h-10 rounded-full bg-slate-800 border-2 border-travel-blue overflow-hidden ml-4">
-            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
+          <div className="flex items-center gap-4 ml-4">
+            {user ? (
+              <Link to="/profile" className="w-10 h-10 rounded-full bg-slate-800 border-2 border-travel-blue overflow-hidden hover:scale-110 transition-transform">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User" />
+              </Link>
+            ) : (
+              <Link to="/login" className="btn-secondary py-2! px-6! text-[10px] font-black uppercase tracking-widest italic border-travel-pink/30 text-travel-pink hover:bg-travel-pink hover:text-slate-950 transition-all">
+                Log In
+              </Link>
+            )}
           </div>
         </div>
       </header>

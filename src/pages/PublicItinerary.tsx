@@ -36,7 +36,7 @@ const PublicItinerary = () => {
       {/* Public Banner */}
       <div className="h-[40vh] relative overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1531210483974-4f8c1f33fd35?auto=format&fit=crop&q=80&w=2000" 
+          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=2000" 
           alt="Switzerland" 
           className="w-full h-full object-cover"
         />
