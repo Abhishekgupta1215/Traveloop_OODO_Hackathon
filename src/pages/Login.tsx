@@ -229,15 +229,15 @@ const Login: React.FC<LoginProps> = ({ isSignup = false }) => {
           ) : (
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1">Username</label>
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1">Email Address</label>
                 <div className="relative group">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-travel-pink transition-colors" />
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 group-focus-within:text-travel-pink transition-colors" />
                   <input 
-                    type="text" 
+                    type="email" 
                     name="username"
                     value={formData.username}
                     onChange={handleInputChange}
-                    placeholder="Enter your username or email"
+                    placeholder="Enter your registered email"
                     className="w-full bg-slate-800/40 border border-white/5 rounded-xl py-3 pl-10 pr-4 focus:outline-none focus:border-travel-pink/50 focus:bg-slate-800/80 transition-all text-sm placeholder:text-slate-600"
                     required
                   />
